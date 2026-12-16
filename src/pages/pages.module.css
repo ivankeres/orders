@@ -1,0 +1,68 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.rowBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  text-align: left;
+  background: var(--c-surface);
+  border: 0;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow);
+  padding: var(--s-3);
+  cursor: pointer;
+  min-height: 56px;
+}
+.rowBtn:hover {
+  background: var(--c-primary-soft);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--s-3);
+}
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kpiV {
+  font-size: 22px;
+  font-weight: 700;
+}
+.up {
+  color: var(--c-ok);
+  font-size: 13px;
+  font-weight: 600;
+}
+.down {
+  color: var(--c-danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+.tops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--s-3);
+}
+.tops ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.tops li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}

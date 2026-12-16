@@ -1,0 +1,16 @@
+.thumb {
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  flex: none;
+  background: var(--c-border);
+}
+.ph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  flex: none;
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+  font-weight: 700;
+}

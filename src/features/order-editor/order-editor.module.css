@@ -1,0 +1,64 @@
+.h {
+  margin: 0;
+  font-size: 16px;
+}
+.item {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  padding: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.sum {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 90px;
+}
+.err {
+  color: var(--c-danger);
+  font-size: 13px;
+}
+.totals {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  margin: 0;
+  padding: var(--s-3);
+  background: var(--c-primary-soft);
+  border-radius: var(--r-sm);
+}
+.totals dd {
+  margin: 0;
+  text-align: right;
+}
+.grand {
+  font-size: 18px;
+  font-weight: 700;
+  border-top: 1px solid var(--c-primary);
+  padding-top: 6px;
+}
+.hist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pick {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  padding: var(--s-2) var(--s-3);
+  cursor: pointer;
+}
+.pick:hover {
+  background: var(--c-primary-soft);
+}

@@ -1,0 +1,68 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font: 16px/1.4 var(--font);
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+img {
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 3px solid var(--c-primary);
+  outline-offset: 2px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.muted {
+  color: var(--c-muted);
+}
+.row {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.strike {
+  text-decoration: line-through;
+  color: var(--c-muted);
+}
+@media print {
+  #root,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

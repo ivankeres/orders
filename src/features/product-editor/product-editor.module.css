@@ -1,0 +1,29 @@
+.photos {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3);
+}
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+}
+.lnk {
+  border: 0;
+  background: none;
+  padding: 4px;
+  color: var(--c-primary-dark);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 12px;
+}
