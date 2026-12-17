@@ -31,10 +31,10 @@ test('6.1 заказ с новым клиентом и новым товаром
   await prod.getByLabel('Цена').fill('500');
   await prod.getByRole('button', { name: 'Сохранить' }).click();
   await expect(order.getByTestId('order-item')).toHaveCount(1);
-  await expect(order.getByTestId('order-total')).toHaveText(rub('500 ₽'));
+  await expect(order.getByTestId('order-total')).toHaveText(rub('500 Br'));
   await order.getByRole('button', { name: 'Сохранить' }).click();
   const row = page.getByTestId('orders-list').getByRole('button').first();
-  await expect(row).toContainText(rub('500 ₽'));
+  await expect(row).toContainText(rub('500 Br'));
   await expect(row).toContainText('Новый');
 });
 
@@ -44,9 +44,9 @@ test('6.2 скидки пересчитываются в реальном вре
   await page.getByTestId('orders-list').getByRole('button').first().click();
   const d = page.getByRole('dialog');
   await d.getByLabel('Скидка, %').first().fill('10');
-  await expect(d.getByTestId('order-total')).toHaveText(rub('750 ₽'));
+  await expect(d.getByTestId('order-total')).toHaveText(rub('750 Br'));
   await d.getByLabel('Скидка на заказ, %').fill('5');
-  await expect(d.getByTestId('order-total')).toHaveText(rub('712,50 ₽'));
+  await expect(d.getByTestId('order-total')).toHaveText(rub('712,50 Br'));
   await expect(d.locator('.strike').first()).toBeVisible();
 });
 
@@ -78,7 +78,7 @@ test('6.4 чек: предпросмотр, PDF, отправка', async ({ pag
   const r = page.getByTestId('receipt');
   await expect(r).toContainText('Свеча');
   await expect(r).toContainText('Мыло');
-  await expect(r).toContainText(rub('712,50 ₽'));
+  await expect(r).toContainText(rub('712,50 Br'));
   const dl = page.waitForEvent('download');
   await page.getByRole('button', { name: 'PDF' }).click();
   expect((await dl).suggestedFilename()).toBe('receipt-1.pdf');
@@ -95,10 +95,10 @@ test('6.5 дашборд: карточки, график, группировка
     { id: 'o3', number: 3, status: 'done', created_at: yearAgo(), items: [two[1]] },
   ]);
   await page.getByRole('radio', { name: 'Год' }).first().click();
-  await expect(page.getByTestId('kpi-revenue')).toContainText(rub('1 300 ₽'));
+  await expect(page.getByTestId('kpi-revenue')).toContainText(rub('1 300 Br'));
   await expect(page.getByTestId('kpi-count')).toContainText('2');
   await expect(page.getByTestId('kpi-revenue').getByTestId('delta')).toContainText('▲');
-  await expect(page.getByTestId('kpi-unpaid')).toContainText(rub('500 ₽'));
+  await expect(page.getByTestId('kpi-unpaid')).toContainText(rub('500 Br'));
   await expect(page.locator('canvas')).toBeVisible();
   await expect(page.getByText('Топ-5 клиентов')).toBeVisible();
   await page

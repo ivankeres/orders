@@ -34,13 +34,13 @@ describe('OrderEditor', () => {
       </MemoryRouter>,
     );
     const total = screen.getByTestId('order-total');
-    expect(nbsp(total.textContent)).toBe('800 ₽');
+    expect(nbsp(total.textContent)).toBe('800 Br');
     const disc = screen.getAllByLabelText('Скидка, %')[0];
     await userEvent.clear(disc);
     await userEvent.type(disc, '10');
     await userEvent.clear(screen.getByLabelText('Скидка на заказ, %'));
     await userEvent.type(screen.getByLabelText('Скидка на заказ, %'), '5');
-    expect(nbsp(total.textContent)).toBe('712,50 ₽');
+    expect(nbsp(total.textContent)).toBe('712,50 Br');
   });
   it('смена статуса пишет в журнал', async () => {
     render(
@@ -75,6 +75,6 @@ describe('ReceiptModal', () => {
     const r = within(screen.getByTestId('receipt'));
     expect(r.getByText('Тест')).toBeInTheDocument();
     expect(r.getAllByText(/−10%/).length).toBeGreaterThan(0);
-    expect(nbsp(r.getAllByText(/712,50/)[0].textContent)).toContain('712,50 ₽');
+    expect(nbsp(r.getAllByText(/712,50/)[0].textContent)).toContain('712,50 Br');
   });
 });

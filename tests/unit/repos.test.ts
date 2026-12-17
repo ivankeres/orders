@@ -46,7 +46,7 @@ describe('репозитории', () => {
     expect(await clientsRepo.all()).toHaveLength(0);
   });
   it('настройки: значения по умолчанию и сохранение', async () => {
-    expect((await settingsRepo.get()).currency).toBe('₽');
+    expect((await settingsRepo.get()).currency).toBe('Br');
     await settingsRepo.put({ ...(await settingsRepo.get()), masterName: 'Анна' });
     expect((await settingsRepo.get()).masterName).toBe('Анна');
   });

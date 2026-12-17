@@ -59,6 +59,7 @@ export default function SettingsPage() {
           value={settings.currency}
           onChange={(currency) => void saveSettings({ currency })}
           options={[
+            { value: 'Br', label: 'Br' },
             { value: '₽', label: '₽' },
             { value: '$', label: '$' },
             { value: '€', label: '€' },

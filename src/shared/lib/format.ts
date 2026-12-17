@@ -4,7 +4,7 @@ import { t } from '../i18n';
 const nf = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
 const nf2 = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export function fmtMoney(n: number, currency: Currency = '₽'): string {
+export function fmtMoney(n: number, currency: Currency = 'Br'): string {
   const v = Math.round(n * 100) % 100 === 0 ? nf.format(n) : nf2.format(n);
   return `${v} ${currency}`;
 }

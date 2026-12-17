@@ -5,7 +5,7 @@ export const DB_NAME = 'craftbook_db';
 export const DB_VERSION = 1;
 export const DEFAULT_SETTINGS: Settings = {
   masterName: '',
-  currency: '₽',
+  currency: 'Br',
   notifDeadlines: false,
   notifNewOrders: false,
   locale: 'ru',

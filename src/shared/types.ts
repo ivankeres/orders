@@ -1,6 +1,6 @@
 export type VolumeUnit = 'ml' | 'g' | 'pcs';
 export type OrderStatus = 'new' | 'confirmed' | 'paid' | 'shipped' | 'done' | 'cancelled';
-export type Currency = '₽' | '$' | '€';
+export type Currency = 'Br' | '₽' | '$' | '€';
 
 export interface Product {
   id: string;
