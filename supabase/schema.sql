@@ -21,3 +21,6 @@ create trigger records_touch before insert or update on public.records
 alter table public.records enable row level security;
 create policy "own rows" on public.records for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Доступ к таблице через API только для вошедших пользователей (RLS выше ограничивает строки).
+grant select, insert, update, delete on public.records to authenticated;
